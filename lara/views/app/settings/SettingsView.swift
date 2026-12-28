@@ -82,6 +82,7 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(refreshingProfile)
+                    NavigationLink("Profile Diagnostics", destination: ProfileDiagnosticsView())
                 }
                 
                 Section(header: HeaderLabel(text: "Exploit", icon: "ant")) {

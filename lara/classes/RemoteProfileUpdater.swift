@@ -728,4 +728,65 @@ final class RemoteProfileUpdater {
         fflush(stdout)
         return pass
     }
+
+    // MARK: - Profile diagnostics (Settings → Profile Diagnostics)
+
+    func diagnostics() -> ProfileDiagnosticsInfo {
+        let (machine, build, uuid) = currentIdentity()
+        let keyFpr = String(cString: lara_profile_pubkey_fpr())
+        let path: String = machine.withCString { m in
+            build.withCString { b in String(cString: lara_profile_cached_path(m, b)) }
+        }
+        guard let data = loadCached(machine: machine, build: build) else {
+            return ProfileDiagnosticsInfo(
+                machine: machine, build: build, kernelUUID: uuid,
+                profileSHA256: "-", profileGeneratedAt: "-", completeness: "-",
+                vaBits: 0, keyFingerprint: keyFpr, signatureVerified: false,
+                verifyMessage: "no cached profile", cachedPath: path,
+                profileReady: lara_profile_ready()
+            )
+        }
+        let (ok, msg) = verifySigned(data, machine: machine, build: build, apply: false)
+        var sha = "-"
+        var generated = "-"
+        var completeness = "-"
+        var vaBits = 0
+        var kernelUUID = uuid
+        if let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+            if let s = obj["sha256"] as? String { sha = s }
+            if let u = obj["kernel_uuid"] as? String, !u.isEmpty { kernelUUID = u }
+            if let prof = obj["profile"] as? [String: Any] {
+                if let g = prof["generated_at"] as? String { generated = g }
+                if let c = prof["completeness"] as? [String: Any] {
+                    let covered = (c["covered"] as? NSNumber)?.intValue ?? 0
+                    let total = (c["total"] as? NSNumber)?.intValue ?? 0
+                    completeness = "\(covered)/\(total)"
+                }
+                if let va = prof["va_layout"] as? [String: Any] {
+                    vaBits = (va["bits"] as? NSNumber)?.intValue ?? 0
+                }
+            }
+        }
+        return ProfileDiagnosticsInfo(
+            machine: machine, build: build, kernelUUID: kernelUUID,
+            profileSHA256: sha, profileGeneratedAt: generated, completeness: completeness,
+            vaBits: vaBits, keyFingerprint: keyFpr, signatureVerified: ok,
+            verifyMessage: msg, cachedPath: path, profileReady: lara_profile_ready()
+        )
+    }
+}
+
+struct ProfileDiagnosticsInfo {
+    let machine: String
+    let build: String
+    let kernelUUID: String
+    let profileSHA256: String
+    let profileGeneratedAt: String
+    let completeness: String
+    let vaBits: Int
+    let keyFingerprint: String
+    let signatureVerified: Bool
+    let verifyMessage: String
+    let cachedPath: String
+    let profileReady: Bool
 }
