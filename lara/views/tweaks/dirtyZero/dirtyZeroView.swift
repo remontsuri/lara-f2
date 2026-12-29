@@ -43,29 +43,7 @@ struct dirtyZeroView: View {
     private var ListedTweaksSection: some View {
         let ver = doubleSystemVersion()
         return ForEach($tweakArray) { $section in
-            let visible = section.tweaks.filter {
-                dirtyZeroCompatible($0, ver) || weonadebugbuild_pjbweouttahereexclamationmark
-            }
-            if !visible.isEmpty && ((section.name == "Risky Tweaks" && enableRiskyTweaks) || section.name != "Risky Tweaks") {
-                DisclosureGroup(isExpanded: $section.isExpanded) {
-                    ForEach($section.tweaks) { $tweak in
-                        if dirtyZeroCompatible(tweak, ver) || weonadebugbuild_pjbweouttahereexclamationmark {
-                            PlainToggle(text: tweak.name, icon: tweak.icon, isOn: $tweak.isOn)
-                        }
-                    }
-                } label: {
-                    HStack {
-                        HeaderLabel(text: section.name, icon: section.icon)
-                        Spacer()
-                        Text("\(visible.count)")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(Color(.secondarySystemBackground), in: .capsule)
-                    }
-                }
-            }
+            DirtyZeroSectionRow(section: $section, ver: ver, enableRiskyTweaks: enableRiskyTweaks)
         }
     }
     
@@ -81,6 +59,44 @@ struct dirtyZeroView: View {
         Alertinator.shared.alert(title: "Attempted to apply all tweaks!", body: "Please respring your device to see any changes. Zeroing files with kernel R/W is finicky, so you may have to apply multiple times!", actionLabel: "Respring", action: {
             mgr.respring()
         })
+    }
+}
+
+private struct DirtyZeroSectionRow: View {
+    @Binding var section: ZeroSection
+    let ver: Double
+    let enableRiskyTweaks: Bool
+
+    private func compatible(_ tweak: ZeroTweak) -> Bool {
+        if ver >= tweak.minSupportedVersion && ver <= tweak.maxSupportedVersion { return true }
+        if ver >= 27.0 && ver < 28.0 && tweak.maxSupportedVersion >= 26.0 && tweak.maxSupportedVersion < 27.0 { return true }
+        return false
+    }
+
+    var body: some View {
+        let visible = section.tweaks.filter {
+            compatible($0) || weonadebugbuild_pjbweouttahereexclamationmark
+        }
+        if !visible.isEmpty && ((section.name == "Risky Tweaks" && enableRiskyTweaks) || section.name != "Risky Tweaks") {
+            DisclosureGroup(isExpanded: $section.isExpanded) {
+                ForEach($section.tweaks) { $tweak in
+                    if compatible(tweak) || weonadebugbuild_pjbweouttahereexclamationmark {
+                        PlainToggle(text: tweak.name, icon: tweak.icon, isOn: $tweak.isOn)
+                    }
+                }
+            } label: {
+                HStack {
+                    HeaderLabel(text: section.name, icon: section.icon)
+                    Spacer()
+                    Text("\(visible.count)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color(.secondarySystemBackground), in: .capsule)
+                }
+            }
+        }
     }
 }
 
