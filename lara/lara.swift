@@ -128,6 +128,9 @@ struct lara: App {
                 _ = RemoteProfileUpdater.shared.ensureProfileForStartup()
                 offsets_init()
                 mgr.profileReady = lara_profile_ready()
+                let pdiag = RemoteProfileUpdater.shared.diagnostics()
+                print("[profile] machine=\(pdiag.machine) build=\(pdiag.build) ready=\(pdiag.profileReady ? 1 : 0) sha256=\(pdiag.profileSHA256) completeness=\(pdiag.completeness) va_bits=\(pdiag.vaBits) generated=\(pdiag.profileGeneratedAt) ed25519=\(pdiag.signatureVerified ? "verified" : "unverified") key=\(pdiag.keyFingerprint)")
+                fflush(stdout)
                 init_offsets()
                 if isAutorun && CommandLine.arguments.contains("-profileindex") {
                     _ = RemoteProfileUpdater.shared.runIndexDiagnostic()
