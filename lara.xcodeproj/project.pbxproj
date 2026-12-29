@@ -732,6 +732,16 @@
 					"$(inherited)",
 					"$(SRCROOT)/lara",
 					"$(SRCROOT)/lara/kexploit",
+					"$(SRCROOT)/lara/kexploit/pe",
+					"$(SRCROOT)/lara/kexploit/TaskRop",
+					"$(SRCROOT)/lara/kexploit/terminus_runtime",
+					"$(SRCROOT)/lara/classes",
+					"$(SRCROOT)/lara/classes/cyanide_home",
+					"$(SRCROOT)/lara/classes/cyanide_status",
+					"$(SRCROOT)/lara/classes/cylinder",
+					"$(SRCROOT)/lara/classes/cylinder/lua_embed",
+					"$(SRCROOT)/lara/headers",
+					"$(SRCROOT)/lara/lib/choma",
 				);
 				INFOPLIST_FILE = lara/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
@@ -790,6 +800,16 @@
 					"$(inherited)",
 					"$(SRCROOT)/lara",
 					"$(SRCROOT)/lara/kexploit",
+					"$(SRCROOT)/lara/kexploit/pe",
+					"$(SRCROOT)/lara/kexploit/TaskRop",
+					"$(SRCROOT)/lara/kexploit/terminus_runtime",
+					"$(SRCROOT)/lara/classes",
+					"$(SRCROOT)/lara/classes/cyanide_home",
+					"$(SRCROOT)/lara/classes/cyanide_status",
+					"$(SRCROOT)/lara/classes/cylinder",
+					"$(SRCROOT)/lara/classes/cylinder/lua_embed",
+					"$(SRCROOT)/lara/headers",
+					"$(SRCROOT)/lara/lib/choma",
 				);
 				INFOPLIST_FILE = lara/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
