@@ -1,0 +1,170 @@
+{"app_name":"lara","timestamp":"2026-12-29 15:13:37.00 +0300","app_version":"1.1.3","slice_uuid":"4c4c4415-5555-3144-a180-239a84e538ab","build_version":"47","platform":2,"bundleID":"com.roooot.lara","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 27.0.1 (24A446)","roots_installed":0,"name":"lara","incident_id":"A23BB758-FF5A-4E45-8C19-537C50F85954"}
+{
+  "uptime" : 39000,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone14,7",
+  "coalitionID" : 1303,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 27.0.1",
+    "releaseType" : "User",
+    "build" : "24A446"
+  },
+  "captureTime" : "2026-12-29 15:13:36.9641 +0300",
+  "codeSigningMonitor" : 2,
+  "incident" : "A23BB758-FF5A-4E45-8C19-537C50F85954",
+  "pid" : 3254,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-12-29 15:13:36.9207 +0300",
+  "procStartAbsTime" : 952313523759,
+  "procExitAbsTime" : 952313838671,
+  "procName" : "lara",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/lara",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.1.3","CFBundleVersion":"47","CFBundleIdentifier":"com.roooot.lara"},
+  "storeInfo" : {"deviceIdentifierForVendor":"2E635681-7219-48F9-BB35-D16D62AEA4A9","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.roooot.lara",
+  "crashReporterKey" : "006aa35bf475804e6d58c7ceff56d2ef6f8ff7bc",
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x20800004",
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 0,
+  "codeSigningID" : "com.roooot.lara",
+  "codeSigningTeamID" : "924K767378",
+  "codeSigningFlags" : 570434305,
+  "codeSigningValidationCategory" : 5,
+  "codeSigningTrustLevel" : 4,
+  "codeSigningAuxiliaryInfo" : 9007199254740992,
+  "instructionByteStream" : {"beforePC":"yQAAVOCCAJE8x\/+XvwIA6yCTQPqoCABU8QMbqjAOQfgwAQC0EWL48g==","atPC":"MBrB2vEDEKrxR8HaHwIR60AAAFRAjjjUsAAAtWgTQPloAAC1aBdA+Q=="},
+  "bootSessionUUID" : "AEC676F2-6AEF-408B-A7C3-696B7115FD8F",
+  "basebandVersion" : "6.00.01",
+  "vmRegionInfo" : "0xdac11a30 is not in any region.  Bytes before following region: 626910672\n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                     1001f0000-1008a0000   [ 6848K] r-x\/r-x SM=COW  \/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/lara",
+  "exception" : {"codes":"0x0000000000000105, 0x00000000dac11a30","rawCodes":[261,3670088240],"type":"EXC_BAD_ACCESS","signal":"SIGBUS","subtype":"EXC_ARM_PAC_FAIL at 0x00000000dac11a30"},
+  "termination" : {"flags":0,"code":10,"namespace":"SIGNAL","indicator":"Bus error: 10","byProc":"exc handler","byPid":3254},
+  "vmregioninfo" : "0xdac11a30 is not in any region.  Bytes before following region: 626910672\n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                     1001f0000-1008a0000   [ 6848K] r-x\/r-x SM=COW  \/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/lara",
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":490355,"threadState":{"x":[{"value":8557439328,"symbolLocation":0,"symbol":"OBJC_CLASS_$_UIDocumentPickerViewController"},{"value":4304232920,"symbolLocation":0,"symbol":"objc_categories"},{"value":4313464952},{"value":15},{"value":1229491501180050360,"symbolLocation":1229491494365167616,"symbol":"dyld4::APIs::_dyld_lookup_section_info(mach_header const*, _dyld_section_location_info_s*, _dyld_section_location_kind)"},{"value":6814466759},{"value":1},{"value":18446744072367376383},{"value":0},{"value":4313465232},{"value":18446744073699236488},{"value":262144},{"value":1},{"value":8912316776,"objc-selector":"\b"},{"value":24067177809260480},{"value":48},{"value":4304444920,"symbolLocation":0,"symbol":"_CATEGORY_INSTANCE_METHODS_UIDocumentPickerViewController_$_lara"},{"value":14055734441327746800,"symbolLocation":14055734437023318032,"symbol":"_CATEGORY_UIDocumentPickerViewController_$_lara"},{"value":0},{"value":4304232920,"symbolLocation":0,"symbol":"objc_categories"},{"value":6169846712},{"value":0},{"value":11804361140231904,"symbolLocation":11804356835803136,"symbol":"_CATEGORY_UIDocumentPickerViewController_$_lara"},{"value":8557439328,"symbolLocation":0,"symbol":"OBJC_CLASS_$_UIDocumentPickerViewController"},{"value":1},{"value":8533117776,"symbolLocation":18848,"symbol":"lsl::sPoolBytes"},{"value":530017389703604576,"symbolLocation":530017381146165248,"symbol":"OBJC_CLASS_$_UIDocumentPickerViewController"},{"value":4304428768,"symbolLocation":0,"symbol":"_CATEGORY_UIDocumentPickerViewController_$_lara"},{"value":4323821184}],"flavor":"ARM_THREAD_STATE64","lr":{"value":10232697329688372752},"cpsr":{"value":2147487744},"fp":{"value":6169846656},"sp":{"value":6169846528},"esr":{"value":1912602626},"pc":{"value":6814295848,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":124712,"symbol":"load_categories_nolock(header_info*)::$_0::operator()(category_t* const*, bool) const","symbolLocation":356,"imageIndex":6},{"imageOffset":124136,"symbol":"load_categories_nolock(header_info*)","symbolLocation":228,"imageIndex":6},{"imageOffset":122240,"symbol":"loadAllCategoriesIfNeeded","symbolLocation":72,"imageIndex":6},{"imageOffset":122528,"symbol":"load_images","symbolLocation":220,"imageIndex":6},{"imageOffset":197056,"symbol":"void dyld4::ReadOnlyCallback<void (*)(_dyld_objc_notify_mapped_info const*)>::operator()<_dyld_objc_notify_mapped_info*>(_dyld_objc_notify_mapped_info*&&) const","symbolLocation":176,"imageIndex":7},{"imageOffset":196448,"symbol":"dyld4::RuntimeState::notifyObjCInit(dyld4::Loader const*)","symbolLocation":412,"imageIndex":7},{"imageOffset":195156,"symbol":"dyld4::APIs::runAllInitializersForMain()","symbolLocation":276,"imageIndex":7},{"imageOffset":69812,"symbol":"dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)","symbolLocation":4740,"imageIndex":7},{"imageOffset":130396,"symbol":"dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const","symbolLocation":320,"imageIndex":7},{"imageOffset":21852,"symbol":"start","symbolLocation":6524,"imageIndex":7}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4296998912,
+    "size" : 7012352,
+    "uuid" : "4c4c4415-5555-3144-a180-239a84e538ab",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/lara",
+    "name" : "lara"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4313563136,
+    "size" : 32768,
+    "uuid" : "4c4c44e5-5555-3144-a158-435dc0dc8177",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/Frameworks\/liblibCylinderTweak.dylib",
+    "name" : "liblibCylinderTweak.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4313661440,
+    "size" : 32768,
+    "uuid" : "4c4c4413-5555-3144-a1bf-baca93ec9164",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/Frameworks\/liblibIconBounceTweak.dylib",
+    "name" : "liblibIconBounceTweak.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4313759744,
+    "size" : 32768,
+    "uuid" : "4c4c440b-5555-3144-a147-78a246a63c3c",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/Frameworks\/liblibSnowTweak.dylib",
+    "name" : "liblibSnowTweak.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4313858048,
+    "size" : 147456,
+    "uuid" : "e0f55309-6252-3ca9-b050-5f26dcb7e65d",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/Frameworks\/libxpf.dylib",
+    "name" : "libxpf.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4314136576,
+    "size" : 49152,
+    "uuid" : "ada46875-28ed-3cb9-8eb7-aca76d142300",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/6089AF75-366D-4A29-B864-9F83008D54A1\/lara.app\/Frameworks\/libgrabkernel2.dylib",
+    "name" : "libgrabkernel2.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6814171136,
+    "size" : 318040,
+    "uuid" : "e8ced84c-011d-3351-9180-4127735b298e",
+    "path" : "\/usr\/lib\/libobjc.A.dylib",
+    "name" : "libobjc.A.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6814687232,
+    "size" : 751416,
+    "uuid" : "d3f59b02-ee07-371b-b091-3f150a078ed8",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6809960448,
+  "size" : 6395461632,
+  "uuid" : "918f3abb-e51f-300d-896b-ab6359563eac"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=2.1G resident=0K(0%) swapped_out_or_unallocated=2.1G(100%)\nWritable regions: Total=79.2M written=418K(1%) resident=418K(1%) swapped_out=0K(0%) unallocated=78.8M(99%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nDeferred Reclaim                  64.0M        1 \nGuard                            385.0G        1 \nMalloc                            13.2M        9 \nMalloc Guard Page                 3872K        4 \nOS Alloc Once                       32K        1 \nStack                             1008K        1 \nStack Guard                         16K        1 \n__AUTH                            7124K      616 \n__AUTH_CONST                      97.7M      978 \n__CTF                               824        1 \n__DATA                            40.4M      990 \n__DATA_CONST                      34.2M     1033 \n__DATA_DIRTY                      14.6M      908 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       652.7M        7 \n__OBJC_RO                        130.6M        1 \n__OBJC_RW                         3362K        1 \n__TEXT                             1.5G     1065 \n__TPRO_CONST                       132K        4 \nmapped file                         96K        1 \npage table in kernel               418K        1 \nshared memory                       48K        1 \n===========                     =======  ======= \nTOTAL                            387.5G     5626 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "f1f1c214bfe2b58e7723ce9aed103df160bd9746",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 2048,
+  "sandboxProfileName" : "container",
+  "spawnFlags" : 17932,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "66d35d7fe4d6bf7664f40ddf",
+      "factorPackIds" : [
+        "68c1a34bd359577bbe8f2182"
+      ],
+      "deploymentId" : 240000069
+    },
+    {
+      "rolloutId" : "63f9578e238e7b23a1f3030a",
+      "factorPackIds" : [
+        "64af1347f38420572631a103"
+      ],
+      "deploymentId" : 240000005
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
