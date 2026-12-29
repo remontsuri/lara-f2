@@ -3,7 +3,6 @@ name: build
 on:
   push:
     branches: [ main ]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: [self-hosted, windows, xcross]
 
     steps:
       - name: checkout
@@ -19,30 +18,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: setup xcode
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
-
-      - name: show xcode version
-        run: xcodebuild -version
-
-      - name: install ldid
-        run: brew install ldid
-
-      - name: build
+      - name: build lara with local xcross
+        shell: pwsh
         run: |
-          chmod +x scripts/build_ipa.sh
-          ./scripts/build_ipa.sh
-
-      - name: upload artifact (PR only)
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: lara-ipa
-          path: |
-            build/lara.ipa
-            build/xcodebuild.log
+          $env:PATH = "D:\\temp\\opencode\\lld-check-1227\\build\\bin;D:\\.tools\\llvm19\\bin;" + $env:PATH
+          $dart = "D:\\temp\\opencode\\dart-sdk\\bin\\dart.exe"
+          $xcross = "D:\\temp\\opencode\\xcross-src\\packages\\xcross\\bin\\xcross.dart"
+          & $dart $xcross swift build --configuration release --ipa --project "${{ github.workspace }}/lara.xcodeproj" --product lara
+          if ($LASTEXITCODE -ne 0) { throw "xcross build failed: $LASTEXITCODE" }
+          $ipa = Get-ChildItem -Path build -Recurse -Filter *.ipa -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $ipa) { throw "no .ipa produced under build/" }
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          Copy-Item -Force $ipa.FullName build/lara.ipa
+          Get-FileHash build/lara.ipa -Algorithm SHA256 | Format-List
 
       - name: upload release ipa
         if: github.event_name != 'pull_request'
@@ -84,9 +72,9 @@ jobs:
         run: |
           cat <<EOF > release_notes.txt
           lara nightly build
-          
+
           Last 12 hours commits:
-          
+
           ${COMMITS}
           EOF
 
@@ -99,10 +87,10 @@ jobs:
             --title "Nightly" \
             --notes "initial nightly" \
             --prerelease
-      
+
           gh release edit nightly \
             --title "Nightly" \
             --notes-file release_notes.txt \
             --prerelease
-      
+
           gh release upload nightly build/lara.ipa --clobber
