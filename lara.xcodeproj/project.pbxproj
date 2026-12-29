@@ -768,6 +768,11 @@
 					"-lxpf",
 					"-lgrabkernel2",
 				);
+				OTHER_SWIFT_FLAGS = (
+					"$(inherited)",
+					"-j",
+					"8",
+				);
 				MARKETING_VERSION = 1.1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.roooot.lara;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -837,6 +842,11 @@
 					"-lcompression",
 					"-lxpf",
 					"-lgrabkernel2",
+				);
+				OTHER_SWIFT_FLAGS = (
+					"$(inherited)",
+					"-j",
+					"8",
 				);
 				MARKETING_VERSION = 1.1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.roooot.lara;
